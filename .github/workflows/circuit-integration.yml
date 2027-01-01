@@ -1,0 +1,29 @@
+name: Circuit Integration Contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integrations/circuit/**"
+      - ".github/workflows/circuit-integration.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "integrations/circuit/**"
+      - ".github/workflows/circuit-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify cross-repository integration references
+        run: |
+          test -s integrations/circuit/README.md
+          grep -q 'EkaDo-Ekasit/ForyouMyson' integrations/circuit/README.md
+          grep -q 'EkaDo-Ekasit/Update-Hub' integrations/circuit/README.md
+          grep -q 'mode 3' integrations/circuit/README.md
